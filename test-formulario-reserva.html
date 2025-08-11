@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Formulario de Reserva - Balneario Paraíso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .test-section h3 {
+            margin: 0 0 15px 0;
+            color: #007bff;
+        }
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-button.success {
+            background: #28a745;
+        }
+        .test-button.success:hover {
+            background: #218838;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: #17a2b8;
+        }
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 5px 0;
+        }
+        .feature-list {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .feature-list h4 {
+            color: #0066cc;
+            margin: 0 0 15px 0;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        .feature-text {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📝 Test Formulario de Reserva</h1>
+        <p>Este archivo te permite probar que el formulario de reserva funcione completamente y envíe correos a tu Gmail.</p>
+        
+        <div class="info-box">
+            <h4>✅ Funcionalidades Implementadas:</h4>
+            <ul>
+                <li><strong>Formulario Multi-paso:</strong> Navegación fluida entre 4 pasos</li>
+                <li><strong>Validaciones Completas:</strong> Verificación de campos requeridos</li>
+                <li><strong>Cálculo Automático:</strong> Precios, IVA y totales en tiempo real</li>
+                <li><strong>Resumen Dinámico:</strong> Vista previa de toda la reserva</li>
+                <li><strong>Envió de Email:</strong> Correo automático a deboraguifarro@gmail.com</li>
+                <li><strong>Diseño Original:</strong> Mantiene exactamente el mismo estilo</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Pruebas Disponibles:</h3>
+            <a href="reserva.html" class="test-button success">📝 Formulario de Reserva Completo</a>
+            <a href="Pulha.html" class="test-button">🏠 Página Principal</a>
+            <a href="test-factura-reserva.html" class="test-button">🧪 Test de Factura</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Cómo Probar el Formulario:</h3>
+            <ol>
+                <li>Abre el <strong>Formulario de Reserva</strong></li>
+                <li>Completa todos los campos del <strong>Paso 1</strong> (Información Personal)</li>
+                <li>Haz clic en <strong>"Siguiente"</strong> para ir al Paso 2</li>
+                <li>Completa los <strong>Detalles de la Reserva</strong></li>
+                <li>Continúa al <strong>Paso 3</strong> y selecciona servicios</li>
+                <li>En el <strong>Paso 4</strong> revisa el resumen completo</li>
+                <li>Marca la casilla de <strong>términos y condiciones</strong></li>
+                <li>Haz clic en <strong>"Confirmar Reserva"</strong></li>
+                <li>Se enviará un correo automáticamente a tu Gmail</li>
+            </ol>
+        </div>
+        
+        <div class="feature-list">
+            <h4>🚀 Características del Formulario:</h4>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📱</div>
+                <div class="feature-text">
+                    <strong>Navegación Intuitiva:</strong> Botones "Anterior" y "Siguiente" en cada paso
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">✅</div>
+                <div class="feature-text">
+                    <strong>Validación en Tiempo Real:</strong> Los campos se validan al completarse
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <strong>Barra de Progreso:</strong> Muestra visualmente el avance en el formulario
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <div class="feature-text">
+                    <strong>Cálculo Automático:</strong> Los costos se actualizan al seleccionar servicios
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📋</div>
+                <div class="feature-text">
+                    <strong>Resumen Completo:</strong> Vista previa de toda la información antes de confirmar
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📧</div>
+                <div class="feature-text">
+                    <strong>Email Automático:</strong> Se envía a deboraguifarro@gmail.com usando FormSubmit
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 Estructura del Formulario:</h3>
+            <ul>
+                <li><strong>Paso 1 - Información Personal:</strong>
+                    <ul>
+                        <li>Nombre y apellidos</li>
+                        <li>Email y teléfono</li>
+                        <li>WhatsApp (opcional)</li>
+                        <li>Número de identidad</li>
+                        <li>Dirección, ciudad y país</li>
+                    </ul>
+                </li>
+                <li><strong>Paso 2 - Detalles de Reserva:</strong>
+                    <ul>
+                        <li>Fechas de llegada y salida</li>
+                        <li>Horarios de llegada y salida</li>
+                        <li>Número de huéspedes y niños</li>
+                        <li>Tipo de cabaña (con precios)</li>
+                        <li>Método de pago</li>
+                    </ul>
+                </li>
+                <li><strong>Paso 3 - Servicios Adicionales:</strong>
+                    <ul>
+                        <li>Actividades y tours</li>
+                        <li>Servicios de alimentación</li>
+                        <li>Servicios adicionales</li>
+                        <li>Comentarios especiales</li>
+                    </ul>
+                </li>
+                <li><strong>Paso 4 - Confirmación:</strong>
+                    <ul>
+                        <li>Resumen de información personal</li>
+                        <li>Detalles de la reserva</li>
+                        <li>Servicios seleccionados</li>
+                        <li>Desglose completo de costos</li>
+                        <li>Términos y condiciones</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>💳 Sistema de Precios:</h3>
+            <ul>
+                <li><strong>Cabañas:</strong>
+                    <ul>
+                        <li>Familiar: L.800/noche</li>
+                        <li>Romántica: L.600/noche</li>
+                        <li>VIP: L.1,200/noche</li>
+                    </ul>
+                </li>
+                <li><strong>Servicios por Persona:</strong>
+                    <ul>
+                        <li>Tirolesa: L.150</li>
+                        <li>Tour Cascada: L.100</li>
+                        <li>Kayak: L.120</li>
+                        <li>Desayuno: L.80</li>
+                        <li>Almuerzo: L.120</li>
+                        <li>Cena: L.100</li>
+                    </ul>
+                </li>
+                <li><strong>Servicios Fijos:</strong>
+                    <ul>
+                        <li>Transporte: L.200</li>
+                        <li>Guía: L.150/día</li>
+                        <li>Fogata: L.80</li>
+                        <li>WiFi: L.30/día</li>
+                    </ul>
+                </li>
+                <li><strong>IVA:</strong> 15% sobre el subtotal</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>📧 Funcionalidad de Email:</h3>
+            <ul>
+                <li><strong>Servicio:</strong> FormSubmit (gratuito y confiable)</li>
+                <li><strong>Destinatario:</strong> deboraguifarro@gmail.com</li>
+                <li><strong>Asunto:</strong> "Nueva Reserva - Balneario Paraíso"</li>
+                <li><strong>Contenido:</strong> Todos los datos del formulario organizados</li>
+                <li><strong>Formato:</strong> Email profesional y legible</li>
+                <li><strong>Confirmación:</strong> Mensaje de éxito en la página</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Próximos Pasos:</h3>
+            <ol>
+                <li>Prueba el formulario completo paso a paso</li>
+                <li>Verifica que las validaciones funcionen</li>
+                <li>Comprueba que los cálculos sean correctos</li>
+                <li>Testea el envío del email</li>
+                <li>Verifica que el resumen se actualice correctamente</li>
+                <li>Comprueba que funcione en dispositivos móviles</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 Notas Importantes:</h4>
+            <ul>
+                <li>El formulario mantiene exactamente el mismo diseño original</li>
+                <li>Se usa FormSubmit para enviar emails sin necesidad de backend</li>
+                <li>Los cálculos se realizan en tiempo real con JavaScript</li>
+                <li>Se incluyen validaciones para fechas y campos requeridos</li>
+                <li>El resumen se actualiza automáticamente al cambiar cualquier campo</li>
+                <li>Después del envío exitoso, el formulario se limpia automáticamente</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 

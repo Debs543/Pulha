@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Factura</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .factura-modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .factura-contenido {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(60, 60, 120, 0.12);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            color: #333;
+        }
+        .cerrar-factura {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test de Factura</h1>
+    <button id="test-btn">Generar Factura de Prueba</button>
+    
+    <!-- Modal de Factura -->
+    <div id="factura-modal" class="factura-modal">
+        <div class="factura-contenido">
+            <span id="cerrar-factura" class="cerrar-factura">&times;</span>
+            <div id="factura-contenido"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const testBtn = document.getElementById('test-btn');
+            const facturaModal = document.getElementById('factura-modal');
+            const cerrarFactura = document.getElementById('cerrar-factura');
+            const facturaContenido = document.getElementById('factura-contenido');
+
+            // Cerrar modal
+            cerrarFactura.addEventListener('click', function() {
+                facturaModal.style.display = 'none';
+            });
+
+            // Generar factura de prueba
+            testBtn.addEventListener('click', function() {
+                console.log('Generando factura de prueba...');
+                
+                const fecha = new Date();
+                const fechaStr = fecha.toLocaleDateString() + ' ' + fecha.toLocaleTimeString();
+                const numFactura = Math.floor(Math.random() * 900000 + 100000);
+                
+                const html = `<div style='padding: 2rem;'>
+                    <div style='display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;'>
+                        <h3 style='margin:0;color:#3498db;font-size:2.4rem;'>BALNEARIO PARAÍSO</h3>
+                        <span style='background:#b2ebf2;color:#222;padding:10px 22px;border-radius:8px;font-weight:bold;margin-left:auto;'>
+                            Factura No. ${numFactura}
+                        </span>
+                    </div>
+                    
+                    <div style='margin-bottom:8px;'><b>Cliente:</b> Juan Pérez</div>
+                    <div style='margin-bottom:8px;'><b>Email:</b> juan@test.com</div>
+                    <div style='margin-bottom:8px;'><b>Teléfono:</b> 99991234</div>
+                    <div style='margin-bottom:18px;'><span style='float:right;color:#888;'>${fechaStr}</span></div>
+                    
+                    <table style='width:100%;border-collapse:collapse;margin-top:1rem;'>
+                        <thead>
+                            <tr style='background:#3498db;color:#fff;'>
+                                <th style='padding:0.7rem 0.5rem;'>Descripción</th>
+                                <th style='padding:0.7rem 0.5rem;'>Cantidad</th>
+                                <th style='padding:0.7rem 0.5rem;'>Precio</th>
+                                <th style='padding:0.7rem 0.5rem;'>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style='background:#f4f8fb;'>
+                                <td style='text-align:center;padding:0.7rem 0.5rem;'>Cabaña Familiar</td>
+                                <td style='text-align:center;padding:0.7rem 0.5rem;'>2 noche(s)</td>
+                                <td style='text-align:center;padding:0.7rem 0.5rem;'>L.800.00</td>
+                                <td style='text-align:center;padding:0.7rem 0.5rem;'>L.1600.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style='margin-top:20px;display:flex;justify-content:flex-end;'>
+                        <table style='min-width:320px;'>
+                            <tr><td style='text-align:right;padding:6px 12px;'>Alojamiento:</td><td style='text-align:right;padding:6px 12px;'>L.1600.00</td></tr>
+                            <tr><td style='text-align:right;padding:6px 12px;'>Servicios:</td><td style='text-align:right;padding:6px 12px;'>L.0.00</td></tr>
+                            <tr><td style='text-align:right;padding:6px 12px;'>Subtotal:</td><td style='text-align:right;padding:6px 12px;'>L.1600.00</td></tr>
+                            <tr><td style='text-align:right;padding:6px 12px;'>IVA (15%):</td><td style='text-align:right;padding:6px 12px;'>L.240.00</td></tr>
+                            <tr><td style='text-align:right;padding:6px 12px;font-weight:bold;'>Total a pagar:</td><td style='text-align:right;padding:6px 12px;font-weight:bold;'>L.1840.00</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div style='text-align:center;margin-top:18px;font-size:1.1em;color:#3498db;'>¡Gracias por su reserva!</div>
+                    <button id='imprimir-factura' style='margin-top:15px;padding:8px 18px;background:#3498db;color:#fff;border:none;border-radius:8px;font-size:1em;cursor:pointer;'>Imprimir factura</button>
+                </div>`;
+
+                facturaContenido.innerHTML = html;
+                facturaModal.style.display = 'flex';
+
+                // Evento para imprimir
+                document.getElementById('imprimir-factura').onclick = function() {
+                    window.print();
+                };
+            });
+        });
+    </script>
+</body>
+</html> 

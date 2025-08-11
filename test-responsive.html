@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Responsive - Balneario Paraíso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .device-test {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .device-test h3 {
+            margin: 0 0 15px 0;
+            color: #007bff;
+        }
+        .device-test p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .test-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .test-link {
+            display: block;
+            padding: 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .test-link:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .responsive-info {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .responsive-info h3 {
+            color: #0056b3;
+            margin: 0 0 15px 0;
+        }
+        .responsive-info ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .responsive-info li {
+            margin: 8px 0;
+        }
+        .update-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test de Diseño Responsive</h1>
+        <p>Este archivo te permite probar el diseño responsive de las páginas del Balneario Paraíso.</p>
+        
+        <div class="update-notice">
+            <strong>🔄 Actualización:</strong> Se ha revertido la galería al carrusel original pero manteniendo el diseño completamente responsive.
+        </div>
+        
+        <div class="responsive-info">
+            <h3>✅ Características Responsive Implementadas:</h3>
+            <ul>
+                <li><strong>Mobile First:</strong> Diseño optimizado para móviles primero</li>
+                <li><strong>Breakpoints:</strong> 480px, 768px, 1024px, 1200px</li>
+                <li><strong>Navegación Móvil:</strong> Menú hamburguesa para dispositivos pequeños</li>
+                <li><strong>Carrusel Responsive:</strong> Se adapta automáticamente al tamaño de pantalla</li>
+                <li><strong>Grid Responsive:</strong> Sistema de grid que se adapta automáticamente</li>
+                <li><strong>Imágenes Adaptativas:</strong> Las imágenes se ajustan al tamaño de pantalla</li>
+                <li><strong>Tipografía Fluida:</strong> Tamaños de texto que se adaptan</li>
+                <li><strong>Espaciado Responsive:</strong> Padding y márgenes que cambian según el dispositivo</li>
+            </ul>
+        </div>
+        
+        <div class="device-test">
+            <h3>📱 Dispositivos de Prueba Recomendados:</h3>
+            <p><strong>Móvil:</strong> 375px - 480px (iPhone, Android pequeño)</p>
+            <p><strong>Tablet:</strong> 768px - 1024px (iPad, Android tablet)</p>
+            <p><strong>Desktop:</strong> 1024px+ (Laptop, PC)</p>
+            <p><strong>Pantalla Grande:</strong> 1200px+ (Monitores grandes)</p>
+        </div>
+        
+        <div class="test-links">
+            <a href="Pulha.html" class="test-link">🏠 Página Principal</a>
+            <a href="reserva.html" class="test-link">📝 Formulario de Reserva</a>
+            <a href="catalogo.html" class="test-link">🛍️ Catálogo</a>
+        </div>
+        
+        <div class="device-test">
+            <h3>🔧 Herramientas de Prueba:</h3>
+            <p><strong>Chrome DevTools:</strong> F12 → Toggle device toolbar (Ctrl+Shift+M)</p>
+            <p><strong>Firefox DevTools:</strong> F12 → Responsive Design Mode</p>
+            <p><strong>Safari:</strong> Develop → Enter Responsive Design Mode</p>
+            <p><strong>Edge:</strong> F12 → Toggle device emulation</p>
+        </div>
+        
+        <div class="device-test">
+            <h3>📏 Breakpoints Implementados:</h3>
+            <p><strong>@media (max-width: 480px):</strong> Móviles pequeños</p>
+            <p><strong>@media (min-width: 768px):</strong> Tablets y móviles grandes</p>
+            <p><strong>@media (min-width: 1024px):</strong> Laptops y tablets grandes</p>
+            <p><strong>@media (min-width: 1200px):</strong> Monitores grandes</p>
+        </div>
+        
+        <div class="responsive-info">
+            <h3>🎯 Funcionalidades Responsive:</h3>
+            <ul>
+                <li><strong>Carrusel:</strong> Se adapta automáticamente al tamaño de pantalla (60vh en desktop, 18vh en móvil)</li>
+                <li><strong>Navegación:</strong> Menú hamburguesa en móvil, horizontal en desktop</li>
+                <li><strong>Formularios:</strong> Campos que se apilan en móvil, se organizan en filas en desktop</li>
+                <li><strong>Servicios:</strong> Grid de 1 columna (móvil) a 3 columnas (desktop)</li>
+                <li><strong>Footer:</strong> Layout que cambia de vertical (móvil) a horizontal (desktop)</li>
+                <li><strong>Modal de Factura:</strong> Se adapta al tamaño de pantalla</li>
+            </ul>
+        </div>
+        
+        <div class="device-test">
+            <h3>🎠 Carrusel Responsive:</h3>
+            <p><strong>Desktop:</strong> 60vh de altura, transiciones suaves</p>
+            <p><strong>Tablet:</strong> 38vh de altura, optimizado para pantallas medianas</p>
+            <p><strong>Móvil Grande:</strong> 28vh de altura, navegación táctil</p>
+            <p><strong>Móvil Pequeño:</strong> 18vh de altura, compacto pero funcional</p>
+            <p><strong>Funcionalidad:</strong> Cambio automático cada 3 segundos, transiciones CSS</p>
+        </div>
+        
+        <div class="device-test">
+            <h3>🚀 Instrucciones de Prueba:</h3>
+            <p>1. Abre una de las páginas principales</p>
+            <p>2. Activa las herramientas de desarrollador (F12)</p>
+            <p>3. Cambia entre diferentes tamaños de pantalla</p>
+            <p>4. Verifica que el carrusel se adapte correctamente</p>
+            <p>5. Prueba la navegación en diferentes dispositivos</p>
+            <p>6. Verifica que los formularios sean usables en móvil</p>
+            <p>7. Observa cómo el carrusel cambia de altura según el dispositivo</p>
+        </div>
+    </div>
+</body>
+</html> 

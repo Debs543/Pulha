@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Galería Expandible - Balneario Paraíso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .test-section h3 {
+            margin: 0 0 15px 0;
+            color: #007bff;
+        }
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-button.success {
+            background: #28a745;
+        }
+        .test-button.success:hover {
+            background: #218838;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: #17a2b8;
+        }
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 5px 0;
+        }
+        .demo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .demo-item {
+            background: #e9ecef;
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .demo-item:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🖼️ Test de Galería Expandible</h1>
+        <p>Este archivo te permite probar la nueva funcionalidad de galería expandible.</p>
+        
+        <div class="info-box">
+            <h4>✅ Funcionalidades Implementadas:</h4>
+            <ul>
+                <li><strong>Galería Uniforme:</strong> Todas las imágenes tienen el mismo tamaño y proporción</li>
+                <li><strong>Overlay Interactivo:</strong> Al pasar el mouse aparece un ícono de lupa</li>
+                <li><strong>Expansión al Clic:</strong> Las imágenes se expanden en un modal elegante</li>
+                <li><strong>Información Detallada:</strong> Cada imagen muestra título y descripción</li>
+                <li><strong>Responsive:</strong> Se adapta perfectamente a todos los dispositivos</li>
+                <li><strong>Navegación por Teclado:</strong> Se puede cerrar con la tecla Escape</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Pruebas Disponibles:</h3>
+            <a href="Pulha.html" class="test-button success">🏠 Página Principal con Galería</a>
+            <a href="reserva.html" class="test-button">📝 Formulario de Reserva</a>
+            <a href="test-factura-reserva.html" class="test-button">🧪 Test de Factura</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Cómo Probar la Galería:</h3>
+            <ol>
+                <li>Abre la <strong>Página Principal</strong></li>
+                <li>Desplázate hasta la sección <strong>"Galería"</strong></li>
+                <li><strong>Pasa el mouse</strong> sobre las imágenes para ver el overlay</li>
+                <li><strong>Haz clic</strong> en cualquier imagen para expandirla</li>
+                <li>En el modal expandido verás:
+                    <ul>
+                        <li>La imagen en tamaño completo</li>
+                        <li>El título de la imagen</li>
+                        <li>Una descripción detallada</li>
+                    </ul>
+                </li>
+                <li>Para cerrar el modal:
+                    <ul>
+                        <li>Haz clic en la <strong>X</strong> (arriba a la derecha)</li>
+                        <li>Haz clic <strong>fuera de la imagen</strong></li>
+                        <li>Presiona la tecla <strong>Escape</strong></li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎨 Características de la Galería:</h3>
+            <ul>
+                <li><strong>Grid Responsive:</strong> Se adapta automáticamente al ancho de pantalla</li>
+                <li><strong>Proporción Uniforme:</strong> Todas las imágenes mantienen la misma relación 4:3</li>
+                <li><strong>Efectos Hover:</strong> Elevación y zoom suave al pasar el mouse</li>
+                <li><strong>Overlay Elegante:</strong> Fondo semitransparente con ícono de lupa</li>
+                <li><strong>Transiciones Suaves:</strong> Animaciones CSS para mejor experiencia</li>
+                <li><strong>Sombras Dinámicas:</strong> Efectos de profundidad que cambian con la interacción</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>📱 Modal Expandible:</h3>
+            <ul>
+                <li><strong>Pantalla Completa:</strong> Fondo oscuro que cubre toda la pantalla</li>
+                <li><strong>Imagen Optimizada:</strong> Se ajusta al viewport manteniendo proporciones</li>
+                <li><strong>Información Contextual:</strong> Título y descripción debajo de la imagen</li>
+                <li><strong>Botón de Cierre:</strong> X circular con efectos hover</li>
+                <li><strong>Animación de Entrada:</strong> Efecto de escala y fade in</li>
+                <li><strong>Prevención de Scroll:</strong> El body se bloquea cuando el modal está abierto</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎭 Demo de Interacción:</h3>
+            <p>Aquí puedes ver cómo se comportan los elementos de la galería:</p>
+            <div class="demo-gallery">
+                <div class="demo-item">🖼️ Imagen 1</div>
+                <div class="demo-item">🖼️ Imagen 2</div>
+                <div class="demo-item">🖼️ Imagen 3</div>
+                <div class="demo-item">🖼️ Imagen 4</div>
+            </div>
+            <p><em>Pasa el mouse sobre los elementos para ver el efecto hover</em></p>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Próximos Pasos:</h3>
+            <ol>
+                <li>Prueba la galería en la página principal</li>
+                <li>Verifica que las imágenes se expandan correctamente</li>
+                <li>Testea la funcionalidad en dispositivos móviles</li>
+                <li>Comprueba que el modal se cierre con todas las opciones</li>
+                <li>Verifica que la navegación por teclado funcione</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 Notas Importantes:</h4>
+            <ul>
+                <li>La galería usa CSS Grid para un layout perfectamente uniforme</li>
+                <li>Las imágenes mantienen su proporción original con <code>object-fit: cover</code></li>
+                <li>El modal usa <code>position: fixed</code> para cubrir toda la pantalla</li>
+                <li>Se incluyen animaciones CSS para transiciones suaves</li>
+                <li>La funcionalidad es completamente responsive y accesible</li>
+                <li>Se previene el scroll del body cuando el modal está abierto</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 

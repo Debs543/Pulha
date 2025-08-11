@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Factura de Reserva - Balneario Paraíso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .test-section h3 {
+            margin: 0 0 15px 0;
+            color: #007bff;
+        }
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-button.success {
+            background: #28a745;
+        }
+        .test-button.success:hover {
+            background: #218838;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: #17a2b8;
+        }
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test de Factura de Reserva</h1>
+        <p>Este archivo te permite probar la funcionalidad de factura en el formulario de reservas.</p>
+        
+        <div class="info-box">
+            <h4>✅ Funcionalidades Implementadas:</h4>
+            <ul>
+                <li><strong>Factura Completa:</strong> Con el mismo estilo que el menú</li>
+                <li><strong>Cálculo Automático:</strong> Precios, IVA y totales</li>
+                <li><strong>Datos del Cliente:</strong> Información personal y de reserva</li>
+                <li><strong>Servicios Seleccionados:</strong> Con precios individuales</li>
+                <li><strong>Impresión:</strong> Botón para imprimir la factura</li>
+                <li><strong>Email de Confirmación:</strong> Envío automático a deboraguifarro@gmail.com</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Pruebas Disponibles:</h3>
+            <a href="reserva.html" class="test-button">📝 Formulario de Reserva Completo</a>
+            <a href="test-completo-boton.html" class="test-button success">🧪 Test Completo del Botón</a>
+            <a href="test-factura.html" class="test-button">📄 Test de Factura</a>
+            <a href="test-email.html" class="test-button">📧 Test de Email</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Cómo Probar la Factura:</h3>
+            <ol>
+                <li>Abre el <strong>Formulario de Reserva</strong></li>
+                <li>Completa todos los campos requeridos</li>
+                <li>Selecciona una cabaña y servicios</li>
+                <li>Marca la casilla de términos y condiciones</li>
+                <li>Haz clic en <strong>"Confirmar Reserva"</strong></li>
+                <li>Se abrirá la factura en un modal</li>
+                <li>Usa el botón "Imprimir factura" para imprimir</li>
+                <li>Se enviará un email de confirmación automáticamente</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Estructura de la Factura:</h3>
+            <ul>
+                <li><strong>Encabezado:</strong> Logo, nombre del balneario y número de factura</li>
+                <li><strong>Datos del Cliente:</strong> Nombre, email, teléfono, identidad, dirección</li>
+                <li><strong>Detalles de Reserva:</strong> Fechas, huéspedes, cabaña, método de pago</li>
+                <li><strong>Tabla de Servicios:</strong> Descripción, cantidad, precio unitario, total</li>
+                <li><strong>Resumen de Costos:</strong> Subtotal, IVA (15%), Total</li>
+                <li><strong>Botón de Impresión:</strong> Para imprimir o guardar como PDF</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎨 Estilo de la Factura:</h3>
+            <ul>
+                <li><strong>Diseño Profesional:</strong> Mismo estilo que el menú del catálogo</li>
+                <li><strong>Colores:</strong> Azul (#3498db) como color principal</li>
+                <li><strong>Tipografía:</strong> Clara y legible para impresión</li>
+                <li><strong>Responsive:</strong> Se adapta a diferentes tamaños de pantalla</li>
+                <li><strong>Impresión:</strong> Optimizada para impresoras y PDF</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>📧 Funcionalidad de Email:</h3>
+            <ul>
+                <li><strong>Destinatario:</strong> deboraguifarro@gmail.com</li>
+                <li><strong>Asunto:</strong> "Confirmación de Reserva - Balneario Paraíso"</li>
+                <li><strong>Contenido:</strong> Resumen completo de la reserva</li>
+                <li><strong>CC:</strong> Se envía copia al cliente</li>
+                <li><strong>Servicio:</strong> FormSubmit (gratuito y confiable)</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Próximos Pasos:</h3>
+            <ol>
+                <li>Prueba el formulario completo de reservas</li>
+                <li>Verifica que la factura se genere correctamente</li>
+                <li>Comprueba que el email se envíe</li>
+                <li>Testea la funcionalidad de impresión</li>
+                <li>Verifica que todo funcione en dispositivos móviles</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 Notas Importantes:</h4>
+            <ul>
+                <li>La factura usa la misma estructura HTML y CSS que el menú</li>
+                <li>Los cálculos se realizan en tiempo real con JavaScript</li>
+                <li>El modal se cierra haciendo clic en la X o fuera de él</li>
+                <li>La impresión abre una nueva ventana optimizada</li>
+                <li>El email se envía automáticamente al confirmar la reserva</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 

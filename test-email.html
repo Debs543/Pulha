@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Envío de Correo</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; text-align: center; }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        .error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test de Envío de Correo</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            Prueba el envío de correos de confirmación de reservas
+        </p>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label for="nombre">Nombre del Cliente:</label>
+                <input type="text" id="nombre" name="nombre" value="Juan Pérez" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email del Cliente:</label>
+                <input type="email" id="email" name="email" value="cliente@test.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" value="99991234" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="llegada">Fecha de Llegada:</label>
+                <input type="date" id="llegada" name="llegada" value="2025-02-15" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="salida">Fecha de Salida:</label>
+                <input type="date" id="salida" name="salida" value="2025-02-17" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="cabana">Cabaña:</label>
+                <input type="text" id="cabana" name="cabana" value="Cabaña Familiar - L.800/noche" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="total">Total:</label>
+                <input type="text" id="total" name="total" value="L.1,840.00" required>
+            </div>
+            
+            <button type="submit">📧 Enviar Correo de Confirmación</button>
+        </form>
+        
+        <div id="success" class="success">
+            <h3>✅ ¡Correo Enviado Exitosamente!</h3>
+            <p>Se ha enviado un correo de confirmación a deboraguifarro@gmail.com</p>
+            <p>Revisa tu bandeja de entrada</p>
+        </div>
+        
+        <div id="error" class="error">
+            <h3>❌ Error al Enviar Correo</h3>
+            <p>Hubo un problema al enviar el correo. Inténtalo de nuevo.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener datos del formulario
+            const formData = new FormData();
+            formData.append('_subject', 'Test - Confirmación de Reserva - Balneario Paraíso');
+            formData.append('_replyto', document.getElementById('email').value);
+            formData.append('_cc', 'deboraguifarro@gmail.com');
+            formData.append('nombre', document.getElementById('nombre').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('telefono', document.getElementById('telefono').value);
+            formData.append('llegada', document.getElementById('llegada').value);
+            formData.append('salida', document.getElementById('salida').value);
+            formData.append('cabana', document.getElementById('cabana').value);
+            formData.append('total', document.getElementById('total').value);
+            formData.append('mensaje', `Test de envío de correo:\n\nCliente: ${document.getElementById('nombre').value}\nEmail: ${document.getElementById('email').value}\nTeléfono: ${document.getElementById('telefono').value}\nLlegada: ${document.getElementById('llegada').value}\nSalida: ${document.getElementById('salida').value}\nCabaña: ${document.getElementById('cabana').value}\nTotal: ${document.getElementById('total').value}\n\nEste es un test del sistema de envío de correos.`);
+            
+            // Mostrar mensaje de carga
+            const button = document.querySelector('button');
+            button.textContent = '📤 Enviando...';
+            button.disabled = true;
+            
+            // Enviar usando FormSubmit
+            fetch('https://formsubmit.co/deboraguifarro@gmail.com', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log('Correo enviado exitosamente');
+                    document.getElementById('success').style.display = 'block';
+                    document.getElementById('error').style.display = 'none';
+                } else {
+                    console.log('Error al enviar correo');
+                    document.getElementById('error').style.display = 'block';
+                    document.getElementById('success').style.display = 'none';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('success').style.display = 'none';
+            })
+            .finally(() => {
+                // Restaurar botón
+                button.textContent = '📧 Enviar Correo de Confirmación';
+                button.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html> 

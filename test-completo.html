@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Completo - Botón Confirmar Reserva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .checkbox-item {
+            margin: 10px 0;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+        .btn-submit {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        .btn-submit:hover {
+            background: #2980b9;
+        }
+        .checkbox-container {
+            margin: 20px 0;
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .mensaje-confirmacion {
+            margin: 20px 0;
+            padding: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: slideInDown 0.5s ease-out;
+        }
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .factura-modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .factura-modal.active {
+            display: flex;
+        }
+        .factura-contenido {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(60, 60, 120, 0.12);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            color: #333;
+            padding: 30px;
+        }
+        .cerrar-factura {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s ease;
+        }
+        .cerrar-factura:hover {
+            color: #333;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .summary-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .summary-item {
+            margin-bottom: 15px;
+        }
+        .summary-item h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .total-section {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .total-section .total {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Completo del Botón "Confirmar Reserva"</h1>
+        <p>Este archivo simula el formulario completo con datos pre-llenados para probar la funcionalidad.</p>
+        
+        <!-- Datos simulados del formulario -->
+        <div class="summary-section">
+            <h3>📋 Datos de la Reserva (Simulados)</h3>
+            <div class="summary-item">
+                <h4>Información Personal</h4>
+                <p><strong>Nombre:</strong> Juan Pérez</p>
+                <p><strong>Email:</strong> juan@test.com</p>
+                <p><strong>Teléfono:</strong> 1234-5678</p>
+                <p><strong>Dirección:</strong> Calle Principal 123, Tegucigalpa, Honduras</p>
+            </div>
+            <div class="summary-item">
+                <h4>Detalles de la Reserva</h4>
+                <p><strong>Llegada:</strong> 2024-01-15</p>
+                <p><strong>Salida:</strong> 2024-01-17</p>
+                <p><strong>Huéspedes:</strong> 2</p>
+                <p><strong>Cabaña:</strong> Cabaña Estándar (L.200/noche)</p>
+            </div>
+            <div class="summary-item">
+                <h4>Servicios Seleccionados</h4>
+                <p>• Desayuno - L.50 por persona</p>
+                <p>• WiFi Premium - L.30 por día</p>
+            </div>
+            <div class="summary-item total-section">
+                <h4>Resumen de Costos</h4>
+                <p><strong>Alojamiento:</strong> L.400.00 (2 noches)</p>
+                <p><strong>Servicios:</strong> L.160.00</p>
+                <p><strong>Subtotal:</strong> L.560.00</p>
+                <p><strong>IVA (15%):</strong> L.84.00</p>
+                <p class="total"><strong>Total:</strong> L.644.00</p>
+            </div>
+        </div>
+        
+        <div class="checkbox-container">
+            <input type="checkbox" id="terminos" required>
+            <label for="terminos">Acepto los términos y condiciones de reserva</label>
+        </div>
+        
+        <button type="button" class="btn-submit">Confirmar Reserva</button>
+        
+        <div id="mensaje-confirmacion" class="mensaje-confirmacion" style="display:none;">
+            <!-- El contenido se llenará dinámicamente con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Modal de Factura -->
+    <div id="factura-modal" class="factura-modal">
+        <div class="factura-contenido">
+            <span id="cerrar-factura" class="cerrar-factura">&times;</span>
+            <div id="factura-contenido"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM cargado, configurando botón...');
+            
+            // Modal de factura
+            const facturaModal = document.getElementById('factura-modal');
+            const cerrarFactura = document.getElementById('cerrar-factura');
+            const facturaContenido = document.getElementById('factura-contenido');
+
+            // Cerrar modal de factura
+            cerrarFactura.addEventListener('click', function() {
+                facturaModal.classList.remove('active');
+            });
+
+            // Cerrar modal al hacer clic fuera de él
+            window.addEventListener('click', function(e) {
+                if (e.target === facturaModal) {
+                    facturaModal.classList.remove('active');
+                }
+            });
+
+            // Función para generar factura completa
+            function generarFacturaReserva() {
+                console.log('Generando factura completa...');
+                
+                const fecha = new Date();
+                const fechaStr = fecha.toLocaleDateString() + ' ' + fecha.toLocaleTimeString();
+                const numFactura = Math.floor(Math.random() * 900000 + 100000);
+                
+                const html = `
+                    <div class='factura-container' style='max-width:700px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(60,60,120,0.12);padding:2.5rem 2rem 2rem 2rem;'>
+                        <div class='factura-header' style='display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;'>
+                            <img src='logo.png' alt='Logo' style='height:90px;width:auto;max-width:120px;border-radius:12px;margin-right:6px;display:block;'>
+                            <h3 style='margin:0;color:#3498db;font-size:2.4rem;letter-spacing:1.5px;'>BALNEARIO PARAÍSO</h3>
+                            <span class='factura-no' style='background:#b2ebf2;color:#222;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:1.2rem;margin-left:auto;'>Factura No. <span>${numFactura}</span></span>
+                        </div>
+                        
+                        <div style='margin-bottom:8px;'><b>Cliente:</b> Juan Pérez</div>
+                        <div style='margin-bottom:8px;'><b>Email:</b> juan@test.com</div>
+                        <div style='margin-bottom:8px;'><b>Teléfono:</b> 1234-5678</div>
+                        <div style='margin-bottom:8px;'><b>Dirección:</b> Calle Principal 123, Tegucigalpa, Honduras</div>
+                        <div style='margin-bottom:8px;'><b>Fecha de Factura:</b> ${fechaStr}</div>
+                        <div style='margin-bottom:8px;'><b>Llegada:</b> 15/01/2024</div>
+                        <div style='margin-bottom:8px;'><b>Salida:</b> 17/01/2024</div>
+                        <div style='margin-bottom:8px;'><b>Huéspedes:</b> 2</div>
+                        <div style='margin-bottom:8px;'><b>Cabaña:</b> Cabaña Estándar</div>
+                        <div style='margin-bottom:8px;'><b>Método de Pago:</b> Tarjeta de Crédito</div>
+                        
+                        <div style='margin:2rem 0;'>
+                            <table style='width:100%;border-collapse:collapse;border:1px solid #bfc9d1;'>
+                                <thead>
+                                    <tr style='background:#3498db;color:#fff;'>
+                                        <th style='padding:0.7rem 0.5rem;text-align:center;border:1px solid #bfc9d1;'>Descripción</th>
+                                        <th style='padding:0.7rem 0.5rem;text-align:center;border:1px solid #bfc9d1;'>Cantidad</th>
+                                        <th style='padding:0.7rem 0.5rem;text-align:center;border:1px solid #bfc9d1;'>Precio Unitario</th>
+                                        <th style='padding:0.7rem 0.5rem;text-align:center;border:1px solid #bfc9d1;'>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style='background:#f4f8fb;'>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>Cabaña Estándar (2 noches)</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>1</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.400.00</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.400.00</td>
+                                    </tr>
+                                    <tr style='background:#f4f8fb;'>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>Desayuno (2 personas)</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>2</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.50.00</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.100.00</td>
+                                    </tr>
+                                    <tr style='background:#f4f8fb;'>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>WiFi Premium (2 días)</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>2</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.30.00</td>
+                                        <td style='text-align:center;padding:0.7rem 0.5rem;border:1px solid #bfc9d1;'>L.60.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style='background:#f8f9fa;padding:1.5rem;border-radius:12px;margin:1.5rem 0;'>
+                            <div style='display:flex;justify-content:space-between;margin-bottom:0.5rem;'>
+                                <span><b>Subtotal:</b></span>
+                                <span>L.560.00</span>
+                            </div>
+                            <div style='display:flex;justify-content:space-between;margin-bottom:0.5rem;'>
+                                <span><b>IVA (15%):</b></span>
+                                <span>L.84.00</span>
+                            </div>
+                            <div style='display:flex;justify-content:space-between;font-size:1.2em;font-weight:bold;color:#3498db;'>
+                                <span><b>Total:</b></span>
+                                <span>L.644.00</span>
+                            </div>
+                        </div>
+                        
+                        <div style='text-align:center;margin-top:18px;font-size:1.1em;color:#3498db;'>¡Gracias por su reserva!</div>
+                        <button id='imprimir-factura' style='margin-top:15px;padding:8px 18px;background:#3498db;color:#fff;border:none;border-radius:8px;font-size:1em;cursor:pointer;'>Imprimir factura</button>
+                    </div>
+                `;
+
+                facturaContenido.innerHTML = html;
+                facturaModal.classList.add('active');
+                console.log('Modal activado, clase active agregada');
+
+                // Evento para imprimir solo la factura
+                document.getElementById('imprimir-factura').onclick = function() {
+                    const facturaHtml = facturaContenido.innerHTML;
+                    const ventana = window.open('', '', 'width=700,height=600');
+                    ventana.document.write('<html><head><title>Factura de Reserva</title>');
+                    ventana.document.write('<style>body{font-family:sans-serif;padding:30px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #bfc9d1;padding:8px;}th{background:#3498db;color:#fff;}h3{text-align:center;}img{height:90px;width:auto;max-width:120px;border-radius:12px;margin-right:6px;display:inline-block;vertical-align:middle;} .agradecimiento{text-align:center;margin-top:18px;font-size:1.1em;color:#3498db;}</style>');
+                    ventana.document.write('</head><body>');
+                    ventana.document.write(facturaHtml.replace(/<button[^>]*>.*?<\/button>/g, ''));
+                    ventana.document.write('</body></html>');
+                    ventana.document.close();
+                    ventana.focus();
+                    ventana.print();
+                    ventana.close();
+                };
+            }
+
+            // Función para enviar correo de confirmación (simulada)
+            function enviarCorreoConfirmacion() {
+                console.log('Simulando envío de correo...');
+                // En un entorno real, aquí se enviaría el correo
+                return Promise.resolve({ ok: true });
+            }
+
+            // Función para mostrar mensaje de éxito
+            function showSuccess(message) {
+                const mensajeConfirmacion = document.getElementById('mensaje-confirmacion');
+                if (mensajeConfirmacion) {
+                    mensajeConfirmacion.innerHTML = `
+                        <div class="success-message">
+                            <h3 style="margin: 0 0 15px 0; font-size: 1.5em;">✅ ¡Reserva Confirmada!</h3>
+                            <p style="margin: 0; font-size: 1.1em;">${message}</p>
+                            <p style="margin: 10px 0 0 0; font-size: 0.9em; opacity: 0.9;">Se ha enviado un correo de confirmación a tu email</p>
+                        </div>
+                    `;
+                    mensajeConfirmacion.style.display = 'block';
+                    
+                    // Ocultar después de 8 segundos
+                    setTimeout(() => {
+                        mensajeConfirmacion.style.display = 'none';
+                    }, 8000);
+                }
+            }
+
+            // Event listener para el botón
+            const btnSubmit = document.querySelector('.btn-submit');
+            console.log('Buscando botón submit:', btnSubmit);
+            
+            if (btnSubmit) {
+                console.log('Botón encontrado, agregando event listener');
+                btnSubmit.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Botón Confirmar Reserva clickeado');
+                    
+                    // Validar que se acepten los términos
+                    if (!document.getElementById('terminos').checked) {
+                        alert('Debe aceptar los términos y condiciones para continuar.');
+                        return;
+                    }
+                    
+                    console.log('Generando factura...');
+                    // Generar factura
+                    generarFacturaReserva();
+                    
+                    // Enviar correo de confirmación
+                    enviarCorreoConfirmacion().then(() => {
+                        showSuccess('¡Reserva confirmada! Se ha enviado un correo de confirmación.');
+                    });
+                });
+            } else {
+                console.log('ERROR: No se encontró el botón submit');
+            }
+        });
+    </script>
+</body>
+</html> 

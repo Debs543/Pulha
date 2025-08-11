@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Métodos de Pago Dinámicos - Balneario Paraíso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .test-section h3 {
+            margin: 0 0 15px 0;
+            color: #007bff;
+        }
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-button.success {
+            background: #28a745;
+        }
+        .test-button.success:hover {
+            background: #218838;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: #17a2b8;
+        }
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 5px 0;
+        }
+        .payment-method {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #007bff;
+        }
+        .payment-method h4 {
+            color: #007bff;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        .payment-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        .payment-fields {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .field-example {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border-left: 3px solid #28a745;
+        }
+        .field-example strong {
+            color: #28a745;
+        }
+        .demo-select {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: 2px solid #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        .demo-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        .demo-option {
+            padding: 8px;
+            margin: 2px 0;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+        .demo-option:hover {
+            background: #e3f2fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>💳 Test Métodos de Pago Dinámicos</h1>
+        <p>Este archivo te permite probar las nuevas funcionalidades de métodos de pago que se adaptan dinámicamente según la selección.</p>
+        
+        <div class="info-box">
+            <h4>✅ Nuevas Funcionalidades Implementadas:</h4>
+            <ul>
+                <li><strong>Métodos de Pago Mejorados:</strong> Iconos y descripciones visuales</li>
+                <li><strong>Campos Dinámicos:</strong> Se muestran según el método seleccionado</li>
+                <li><strong>Validaciones Específicas:</strong> Cada método tiene sus propias validaciones</li>
+                <li><strong>Formato Automático:</strong> Números de tarjeta, fechas y CVV</li>
+                <li><strong>Visualización Mejorada:</strong> Horarios con iconos y descripciones</li>
+                <li><strong>Opciones de Cabaña:</strong> Con iconos representativos</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Pruebas Disponibles:</h3>
+            <a href="reserva.html" class="test-button success">📝 Formulario de Reserva con Métodos de Pago</a>
+            <a href="Pulha.html" class="test-button">🏠 Página Principal</a>
+            <a href="test-formulario-reserva.html" class="test-button">🧪 Test del Formulario</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Cómo Probar los Métodos de Pago:</h3>
+            <ol>
+                <li>Abre el <strong>Formulario de Reserva</strong></li>
+                <li>Ve al <strong>Paso 2</strong> (Detalles de la Reserva)</li>
+                <li>Selecciona diferentes <strong>Métodos de Pago</strong></li>
+                <li>Observa cómo aparecen <strong>campos adicionales</strong> según la selección</li>
+                <li>Completa los campos específicos de cada método</li>
+                <li>Continúa al siguiente paso para ver el resumen</li>
+            </ol>
+        </div>
+        
+        <div class="payment-method">
+            <h4><span class="payment-icon">💳</span> Tarjeta de Crédito/Débito</h4>
+            <div class="payment-fields">
+                <p><strong>Campos que aparecen:</strong></p>
+                <div class="field-example">
+                    <strong>Número de Tarjeta:</strong> Se formatea automáticamente (1234 5678 9012 3456)
+                </div>
+                <div class="field-example">
+                    <strong>Titular:</strong> Nombre como aparece en la tarjeta
+                </div>
+                <div class="field-example">
+                    <strong>Fecha de Vencimiento:</strong> Formato automático MM/AA
+                </div>
+                <div class="field-example">
+                    <strong>CVV:</strong> Código de seguridad (3-4 dígitos)
+                </div>
+                <div class="field-example">
+                    <strong>Tipo de Tarjeta:</strong> Visa, Mastercard, American Express, Discover
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-method">
+            <h4><span class="payment-icon">🏦</span> Transferencia Bancaria</h4>
+            <div class="payment-fields">
+                <p><strong>Campos que aparecen:</strong></p>
+                <div class="field-example">
+                    <strong>Banco de Origen:</strong> Nombre del banco emisor
+                </div>
+                <div class="field-example">
+                    <strong>Número de Cuenta:</strong> Cuenta desde donde se transfiere
+                </div>
+                <div class="field-example">
+                    <strong>Fecha de Transferencia:</strong> Cuándo se realizó
+                </div>
+                <div class="field-example">
+                    <strong>Número de Referencia:</strong> Comprobante de la transferencia
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-method">
+            <h4><span class="payment-icon">🏛️</span> Depósito Bancario</h4>
+            <div class="payment-fields">
+                <p><strong>Campos que aparecen:</strong></p>
+                <div class="field-example">
+                    <strong>Banco de Depósito:</strong> Banco donde se realizó el depósito
+                </div>
+                <div class="field-example">
+                    <strong>Número de Cuenta:</strong> Cuenta donde se depositó
+                </div>
+                <div class="field-example">
+                    <strong>Fecha de Depósito:</strong> Cuándo se realizó
+                </div>
+                <div class="field-example">
+                    <strong>Número de Referencia:</strong> Comprobante del depósito
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-method">
+            <h4><span class="payment-icon">💵</span> Efectivo</h4>
+            <div class="payment-fields">
+                <p><strong>Campos que aparecen:</strong></p>
+                <div class="field-example">
+                    <strong>Monto a Pagar:</strong> Se calcula automáticamente según la reserva
+                </div>
+                <div class="field-example">
+                    <strong>Moneda:</strong> Lempiras, Dólares o Euros
+                </div>
+                <div class="field-example">
+                    <strong>Nota:</strong> El pago se realiza al momento de la llegada
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎨 Mejoras Visuales Implementadas:</h3>
+            
+            <h4>🕐 Horarios con Iconos:</h4>
+            <div class="demo-select">
+                <div class="demo-option">⏰ Seleccione hora</div>
+                <div class="demo-option">🌅 8:00 AM - Mañana temprano</div>
+                <div class="demo-option">☀️ 9:00 AM - Mañana</div>
+                <div class="demo-option">🌞 12:00 PM - Mediodía</div>
+                <div class="demo-option">🌆 6:00 PM - Atardecer</div>
+            </div>
+            
+            <h4>🏠 Tipos de Cabaña:</h4>
+            <div class="demo-select">
+                <div class="demo-option">🏡 Seleccione una opción</div>
+                <div class="demo-option">👨‍👩‍👧‍👦 Cabaña Familiar - L.800/noche</div>
+                <div class="demo-option">💕 Cabaña Romántica - L.600/noche</div>
+                <div class="demo-option">⭐ Cabaña VIP - L.1,200/noche</div>
+            </div>
+            
+            <h4>💳 Métodos de Pago:</h4>
+            <div class="demo-select">
+                <div class="demo-option">💵 Efectivo</div>
+                <div class="demo-option">💳 Tarjeta de Crédito/Débito</div>
+                <div class="demo-option">🏦 Transferencia Bancaria</div>
+                <div class="demo-option">🏛️ Depósito Bancario</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Características Técnicas:</h3>
+            <ul>
+                <li><strong>Campos Dinámicos:</strong> Se muestran/ocultan según la selección</li>
+                <li><strong>Formato Automático:</strong> Números de tarjeta, fechas y CVV</li>
+                <li><strong>Validaciones Específicas:</strong> Cada método tiene sus reglas</li>
+                <li><strong>Cálculo Automático:</strong> Monto en efectivo se actualiza en tiempo real</li>
+                <li><strong>Responsive:</strong> Se adapta a todos los dispositivos</li>
+                <li><strong>Animaciones:</strong> Transiciones suaves al mostrar campos</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>📧 Información en el Email:</h3>
+            <ul>
+                <li><strong>Método Seleccionado:</strong> Se incluye en el correo</li>
+                <li><strong>Campos Específicos:</strong> Solo se envían los relevantes</li>
+                <li><strong>Formato Organizado:</strong> Información clara y estructurada</li>
+                <li><strong>Validación:</strong> Se verifica que los campos estén completos</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Próximos Pasos:</h3>
+            <ol>
+                <li>Prueba el formulario con diferentes métodos de pago</li>
+                <li>Verifica que los campos aparezcan correctamente</li>
+                <li>Testea el formato automático de los campos</li>
+                <li>Comprueba que el email incluya la información correcta</li>
+                <li>Verifica que funcione en dispositivos móviles</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 Notas Importantes:</h4>
+            <ul>
+                <li>Los campos se muestran dinámicamente sin recargar la página</li>
+                <li>El formato automático mejora la experiencia del usuario</li>
+                <li>Cada método de pago tiene validaciones específicas</li>
+                <li>La información se envía organizada en el email</li>
+                <li>Los estilos son completamente responsive</li>
+                <li>Se incluyen animaciones para mejor UX</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 
